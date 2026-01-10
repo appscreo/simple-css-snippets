@@ -3,7 +3,7 @@
 /**
  * Admin columns functionality
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -205,6 +205,7 @@ class SCC_Admin_Columns
                 $conditions = get_post_meta($post_id, '_scc_loading_conditions', true);
                 if (is_array($conditions) && ! empty($conditions)) {
                     $count = count($conditions);
+                    // translators: %d: Number of conditions.
                     $options[] = '<span class="scc-option-badge" title="' . esc_attr(sprintf(_n('%d condition', '%d conditions', $count, 'simple-css-snippets'), $count)) . '">C(' . $count . ')</span>';
                 }
 
@@ -379,9 +380,6 @@ class SCC_Admin_Columns
 
         update_post_meta($post_id, '_scc_active', $new_status);
 
-        // Clear cache when status changes
-        $cache = SCC_Cache::get_instance();
-        $cache->clear_all_cache();
 
         $response = array(
             'success' => true,

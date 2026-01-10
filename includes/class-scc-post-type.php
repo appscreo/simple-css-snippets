@@ -3,7 +3,7 @@
 /**
  * Custom post type and taxonomy registration
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {

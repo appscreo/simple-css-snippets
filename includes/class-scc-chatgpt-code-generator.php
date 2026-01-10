@@ -3,7 +3,7 @@
 /**
  * ChatGPT Code Generator
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -58,7 +58,7 @@ class SCC_ChatGPTCodeGenerator
     /**
      * Generate code based on type and description
      * 
-     * @param string $code_type Type of code (css, js, html, php)
+     * @param string $code_type Type of code (css)
      * @param string $description Description of what the code should do
      * @param array $options Additional options
      * @return array Response with generated code and metadata
@@ -67,7 +67,7 @@ class SCC_ChatGPTCodeGenerator
     {
         try {
             // Validate code type
-            $valid_types = ['css', 'js', 'javascript', 'html', 'php'];
+            $valid_types = ['css'];
             if (!in_array(strtolower($code_type), $valid_types)) {
                 throw new Exception("Invalid code type. Supported types: " . implode(', ', $valid_types));
             }
@@ -121,47 +121,8 @@ class SCC_ChatGPTCodeGenerator
                      - Include responsive design considerations
                      - Add helpful comments
                      - Ensure cross-browser compatibility
-                     - Return ONLY the CSS code without explanations",
+                     - Return ONLY the CSS code without explanations"
 
-            'js' => "Generate clean, modern JavaScript code for: {description}
-                    
-                    Requirements:
-                    - Use ES6+ features when appropriate
-                    - Include error handling
-                    - Add helpful comments
-                    - Follow JavaScript best practices
-                    - Ensure browser compatibility
-                    - Return ONLY the JavaScript code without explanations",
-
-            'javascript' => "Generate clean, modern JavaScript code for: {description}
-                           
-                           Requirements:
-                           - Use ES6+ features when appropriate
-                           - Include error handling
-                           - Add helpful comments
-                           - Follow JavaScript best practices
-                           - Ensure browser compatibility
-                           - Return ONLY the JavaScript code without explanations",
-
-            'html' => "Generate semantic, accessible HTML code for: {description}
-                      
-                      Requirements:
-                      - Use semantic HTML5 elements
-                      - Include proper accessibility attributes
-                      - Add helpful comments
-                      - Follow HTML best practices
-                      - Ensure mobile-friendly structure
-                      - Return ONLY the HTML code without explanations",
-
-            'php' => "Generate secure, efficient PHP code for: {description}
-                     
-                     Requirements:
-                     - Follow WordPress coding standards if applicable
-                     - Include proper error handling and validation
-                     - Add helpful comments
-                     - Use secure coding practices
-                     - Follow PSR standards when possible
-                     - Return ONLY the PHP code without explanations"
         ];
 
         $base_prompt = $prompts[$code_type] ?? $prompts['js'];
@@ -275,41 +236,6 @@ class SCC_ChatGPTCodeGenerator
         return $this->generateCode('css', $description, $options);
     }
 
-    /**
-     * Generate JavaScript code
-     * 
-     * @param string $description
-     * @param array $options
-     * @return array
-     */
-    public function generateJS($description, $options = [])
-    {
-        return $this->generateCode('js', $description, $options);
-    }
-
-    /**
-     * Generate HTML code
-     * 
-     * @param string $description
-     * @param array $options
-     * @return array
-     */
-    public function generateHTML($description, $options = [])
-    {
-        return $this->generateCode('html', $description, $options);
-    }
-
-    /**
-     * Generate PHP code
-     * 
-     * @param string $description
-     * @param array $options
-     * @return array
-     */
-    public function generatePHP($description, $options = [])
-    {
-        return $this->generateCode('php', $description, $options);
-    }
 }
 
 // Example usage and helper functions
@@ -381,39 +307,6 @@ if (!function_exists('scc_generate_custom_code')) {
                 }
             }
 
-            if ($mode == 'js') {
-                $js_result = $generator->generateJS(
-                    $prompt,
-                    [
-                        'requirements' => $additional_requirements
-                    ]
-                );
-
-                if ($js_result['success']) {
-                    $r['code'] = $js_result['code'];
-                    $r['status'] = 'success';
-                } else {
-                    $r['code'] = $js_result['error'];
-                    $r['status'] = 'fail';
-                }
-            }
-
-            if ($mode == 'html') {
-                $html_result = $generator->generateHTML(
-                    $prompt,
-                    [
-                        'requirements' => $additional_requirements
-                    ]
-                );
-
-                if ($html_result['success']) {
-                    $r['code'] = $html_result['code'];
-                    $r['status'] = 'success';
-                } else {
-                    $r['code'] = $html_result['error'];
-                    $r['status'] = 'fail';
-                }
-            }
         } catch (Exception $e) {
             $r['status'] = 'exception';
             $r['code'] = $e->getMessage();

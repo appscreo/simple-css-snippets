@@ -3,7 +3,7 @@
 /**
  * Settings page functionality
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -44,9 +44,6 @@ class SCC_Settings
         add_action('admin_menu', array($this, 'add_settings_page'));
         add_action('admin_init', array($this, 'register_settings'));
         add_action('admin_enqueue_scripts', array($this, 'enqueue_admin_scripts'));
-        add_action('wp_ajax_scc_clear_cache', array($this, 'ajax_clear_cache'));
-        add_action('admin_bar_menu', array($this, 'add_cache_clear_to_admin_bar'), 100);
-        add_action('admin_notices', array($this, 'show_cache_notice'));
         add_action('current_screen', array($this, 'current_screen'));
     }
 
@@ -79,10 +76,8 @@ class SCC_Settings
         <script type="text/javascript">
             /* <![CDATA[ */
             jQuery(window).ready(function($) {
-                var h1 = '<?php esc_html_e('Simple Custom Code', 'simple-css-snippets'); ?> ';
+                var h1 = '<?php esc_html_e('Simple CSS Snippets', 'simple-css-snippets'); ?> ';
                 h1 += '<a href="post-new.php?post_type=simple-custom-code&language=css" class="page-title-action  custom-page-title-action"><?php esc_html_e('Add CSS Code', 'simple-css-snippets'); ?></a>';
-                h1 += '<a href="#" class="page-title-action  custom-page-title-action scc-pro-only"><?php esc_html_e('Add JS Code', 'simple-css-snippets'); ?><span class="scc-pro-tag">Pro</span></a>';
-                h1 += '<a href="#" class="page-title-action  custom-page-title-action scc-pro-only"><?php esc_html_e('Add HTML Code', 'simple-css-snippets'); ?><span class="scc-pro-tag">Pro</span></a>';
                 $("#wpbody-content h1").html(h1);
             });
         </script>
@@ -94,11 +89,7 @@ class SCC_Settings
 
         $strings = array(
             'Add CSS Code'   => esc_html__('Add CSS Code', 'simple-css-snippets'),
-            'Add JS Code'    => esc_html__('Add JS Code', 'simple-css-snippets'),
-            'Add HTML Code'  => esc_html__('Add HTML Code', 'simple-css-snippets'),
             'Edit CSS Code'  => esc_html__('Edit CSS Code', 'simple-css-snippets'),
-            'Edit JS Code'   => esc_html__('Edit JS Code', 'simple-css-snippets'),
-            'Edit HTML Code' => esc_html__('Edit HTML Code', 'simple-css-snippets'),
         );
 
         if (isset($_GET['post'])) {
@@ -115,8 +106,6 @@ class SCC_Settings
 
         if ($action == 'Edit') {
             $title .= ' <a href="post-new.php?post_type=simple-custom-code&language=css" class="page-title-action custom-page-title-action">' . esc_html__('Add CSS Code', 'simple-css-snippets') . '</a> ';
-            $title .= '<a href="#" class="page-title-action custom-page-title-action scc-btn-pro-only">' . esc_html__('Add JS Code', 'simple-css-snippets') . '<span class="scc-pro-tag">Pro</span></a>';
-            $title .= '<a href="#" class="page-title-action custom-page-title-action scc-btn-pro-only">' . esc_html__('Add HTML Code', 'simple-css-snippets') . '<span class="scc-pro-tag">Pro</span></a>';
         }
 
     ?>
@@ -153,7 +142,7 @@ class SCC_Settings
     {
 
         $language = isset($_GET['language']) ? sanitize_text_field(strtolower(wp_unslash($_GET['language']))) : 'css';
-        if (! in_array($language, array('css', 'js', 'html'))) {
+        if (! in_array($language, array('css'))) {
             $language = 'css';
         }
 
@@ -170,8 +159,6 @@ class SCC_Settings
     ?>
         <div class="updated buttons">
             <a href="post-new.php?post_type=simple-custom-code&language=css" class="custom-btn custom-css-btn"><?php esc_html_e('Add CSS code', 'simple-css-snippets'); ?></a>
-            <a href="post-new.php?post_type=simple-custom-code&language=js" class="custom-btn custom-js-btn"><?php esc_html_e('Add JS code', 'simple-css-snippets'); ?></a>
-            <a href="post-new.php?post_type=simple-custom-code&language=html" class="custom-btn custom-js-btn"><?php esc_html_e('Add HTML code', 'simple-css-snippets'); ?></a>
         </div>
     <?php
     }
@@ -254,14 +241,6 @@ class SCC_Settings
         );
 
         add_settings_field(
-            'code_disable_debug_comments',
-            esc_html__('Code loading details', 'simple-css-snippets'),
-            array($this, 'code_disable_debug_comments_callback'),
-            'scc-settings',
-            'scc_general_settings'
-        );
-
-        add_settings_field(
             'file_version',
             esc_html__('External files version', 'simple-css-snippets'),
             array($this, 'file_version_callback'),
@@ -300,45 +279,6 @@ class SCC_Settings
             'scc_ai_settings'
         );
 
-        // Cache settings section
-        add_settings_section(
-            'scc_cache_settings',
-            esc_html__('Cache Settings', 'simple-css-snippets'),
-            array($this, 'cache_settings_callback'),
-            'scc-settings'
-        );
-
-        add_settings_field(
-            'cache_mode',
-            esc_html__('Cache Mode', 'simple-css-snippets'),
-            array($this, 'cache_mode_callback'),
-            'scc-settings',
-            'scc_cache_settings'
-        );
-
-        add_settings_field(
-            'cache_type',
-            esc_html__('Cache Type', 'simple-css-snippets'),
-            array($this, 'cache_type_callback'),
-            'scc-settings',
-            'scc_cache_settings'
-        );
-
-        add_settings_field(
-            'cache_method',
-            esc_html__('Cache Method', 'simple-css-snippets'),
-            array($this, 'cache_method_callback'),
-            'scc-settings',
-            'scc_cache_settings'
-        );
-
-        add_settings_field(
-            'cache_optimized',
-            esc_html__('Cache Optimized Loading', 'simple-css-snippets'),
-            array($this, 'cache_optimized_callback'),
-            'scc-settings',
-            'scc_cache_settings'
-        );
     }
 
     /**
@@ -395,14 +335,6 @@ class SCC_Settings
     public function general_settings_callback()
     {
         echo '<p>' . esc_html__('Configure general plugin settings.', 'simple-css-snippets') . '</p>';
-    }
-
-    /**
-     * Cache settings section callback
-     */
-    public function cache_settings_callback()
-    {
-        echo '<p>' . esc_html__('Configure cache settings to improve performance.', 'simple-css-snippets') . '</p>';
     }
 
     /**
@@ -535,26 +467,6 @@ class SCC_Settings
         echo '</select>';
     }
 
-    public function code_disable_debug_comments_callback()
-    {
-        $settings = scc_get_settings();
-
-        echo '<div class="scc-pro-only">';
-        echo '<div class="scc-pro-content">';
-
-
-        echo '<label>';
-        echo '<input type="checkbox" id="code_disable_debug_comments" name="scc_settings[code_disable_debug_comments]" value="1" ' . checked($settings['code_disable_debug_comments'], true, false) . ' />';
-        echo ' ' . esc_html__('Disable loaded codes comments in the source of the page', 'simple-css-snippets');
-        echo '</label>';
-
-        echo '</div>';
-        echo '<div class="scc-pro-message">';
-        echo '<a href="' . esc_url(scc_get_pro_url()) . '" target="_blank">' . esc_html__('Available in Pro', 'simple-css-snippets') . '</a>';
-        echo '</div>';
-        echo '</div>';
-    }
-
     public function css_customizer_callback()
     {
         $settings = scc_get_settings();
@@ -595,85 +507,7 @@ class SCC_Settings
         echo '</label>';
     }
 
-    /**
-     * Cache mode field callback
-     */
-    public function cache_mode_callback()
-    {
-        $settings = scc_get_settings();
 
-        echo '<div class="scc-pro-only">';
-        echo '<div class="scc-pro-content">';
-
-
-        echo '<label>';
-        echo '<input type="checkbox" id="cache_mode" name="scc_settings[cache_mode]" value="1" ' . checked($settings['cache_mode'], true, false) . ' />';
-        echo ' ' . esc_html__('Enable cache mode', 'simple-css-snippets');
-        echo '</label>';
-        echo '<p class="description">' . esc_html__('When enabled, codes will be cached for better performance.', 'simple-css-snippets') . '</p>';
-
-        echo '</div>';
-        echo '<div class="scc-pro-message">';
-        echo '<a href="' . esc_html(scc_get_pro_url()) . '" target="_blank">' . esc_html__('Available in Pro', 'simple-css-snippets') . '</a>';
-        echo '</div>';
-        echo '</div>';
-    }
-
-    public function cache_optimized_callback()
-    {
-        $settings = scc_get_settings();
-        $cache_types = array(
-            'no' => esc_html__('No', 'simple-css-snippets'),
-            'css_js' => esc_html__('CSS and JavaScript', 'simple-css-snippets'),
-            'css' => esc_html__('CSS only', 'simple-css-snippets'),
-            'js' => esc_html__('JavaScript only', 'simple-css-snippets')
-        );
-
-        echo '<select id="cache_optimized" name="scc_settings[cache_optimized]">';
-        foreach ($cache_types as $value => $label) {
-            echo '<option value="' . esc_attr($value) . '" ' . selected($settings['cache_optimized'], $value, false) . '>' . esc_html($label) . '</option>';
-        }
-        echo '</select>';
-    }
-
-    /**
-     * Cache type field callback
-     */
-    public function cache_type_callback()
-    {
-        $settings = scc_get_settings();
-        $cache_types = array(
-            'css_js' => esc_html__('CSS and JavaScript', 'simple-css-snippets'),
-            'css' => esc_html__('CSS only', 'simple-css-snippets'),
-            'js' => esc_html__('JavaScript only', 'simple-css-snippets')
-        );
-
-        echo '<select id="cache_type" name="scc_settings[cache_type]">';
-        foreach ($cache_types as $value => $label) {
-            echo '<option value="' . esc_attr($value) . '" ' . selected($settings['cache_type'], $value, false) . '>' . esc_html($label) . '</option>';
-        }
-        echo '</select>';
-        echo '<p class="description">' . esc_html__('Select which types of code should be cached.', 'simple-css-snippets') . '</p>';
-    }
-
-    /**
-     * Cache method field callback
-     */
-    public function cache_method_callback()
-    {
-        $settings = scc_get_settings();
-        $cache_methods = array(
-            'file' => esc_html__('File', 'simple-css-snippets'),
-            'inline' => esc_html__('Inline', 'simple-css-snippets')
-        );
-
-        echo '<select id="cache_method" name="scc_settings[cache_method]">';
-        foreach ($cache_methods as $value => $label) {
-            echo '<option value="' . esc_attr($value) . '" ' . selected($settings['cache_method'], $value, false) . '>' . esc_html($label) . '</option>';
-        }
-        echo '</select>';
-        echo '<p class="description">' . esc_html__('Select how cached code should be loaded.', 'simple-css-snippets') . '</p>';
-    }
 
     /**
      * Sanitize settings
@@ -694,98 +528,8 @@ class SCC_Settings
         $sanitized['ai_key'] = sanitize_text_field($input['ai_key']);
         $sanitized['ai_model'] = sanitize_text_field($input['ai_model']);
 
-        // Clear cache when settings change
-        if (
-            $sanitized['cache_mode'] !== scc_get_settings()['cache_mode'] ||
-            $sanitized['cache_type'] !== scc_get_settings()['cache_type'] ||
-            $sanitized['cache_method'] !== scc_get_settings()['cache_method'] ||
-            $sanitized['cache_optimized'] !== scc_get_settings()['cache_optimized']
-        ) {
-            $cache = SCC_Cache::get_instance();
-            $cache->clear_all_cache();
-        }
 
         return $sanitized;
-    }
-
-    /**
-     * Show cache notice
-     */
-    public function show_cache_notice()
-    {
-        $screen = get_current_screen();
-
-        if (! $screen || ! in_array($screen->id, array('edit-simple-custom-code', 'simple-custom-code_page_scc-settings'))) {
-            return;
-        }
-
-        $settings = scc_get_settings();
-
-        if ($settings['cache_mode']) {
-            $cache_url = wp_nonce_url(
-                admin_url('admin-ajax.php?action=scc_clear_cache'),
-                'scc_clear_cache'
-            );
-
-            echo '<div class="notice notice-info">';
-            echo '<p>';
-            echo '<strong>' . esc_html__('Cache Mode is Active', 'simple-css-snippets') . '</strong> - ';
-            echo esc_html__('Your custom codes are being cached for better performance.', 'simple-css-snippets');
-            echo ' <a href="#" id="scc-clear-cache-link" class="button button-small">' . esc_html__('Clear Cache', 'simple-css-snippets') . '</a>';
-            echo '</p>';
-            echo '</div>';
-        }
-    }
-
-    /**
-     * Add cache clear button to admin bar
-     */
-    public function add_cache_clear_to_admin_bar($wp_admin_bar)
-    {
-        if (! scc_user_has_access()) {
-            return;
-        }
-
-        $settings = scc_get_settings();
-
-        if (! $settings['cache_mode']) {
-            return;
-        }
-
-        $wp_admin_bar->add_node(array(
-            'id' => 'scc-clear-cache',
-            'title' => esc_html__('Clear CCM Cache', 'simple-css-snippets'),
-            'href' => '#',
-            'meta' => array(
-                'class' => 'scc-clear-cache-button'
-            )
-        ));
-    }
-
-    /**
-     * AJAX handler to clear cache
-     */
-    public function ajax_clear_cache()
-    {
-        if (! wp_verify_nonce($_GET['_wpnonce'] ?? $_POST['_wpnonce'] ?? '', 'scc_clear_cache')) {
-            wp_die(esc_html__('Invalid nonce', 'simple-css-snippets'));
-        }
-
-        if (! scc_user_has_access()) {
-            wp_die(esc_html__('You do not have permission to clear cache.', 'simple-css-snippets'));
-        }
-
-        $cache = SCC_Cache::get_instance();
-        $result = $cache->clear_all_cache();
-
-        if (defined('DOING_AJAX') && DOING_AJAX) {
-            wp_send_json_success(array(
-                'message' => esc_html__('Cache cleared successfully!', 'simple-css-snippets')
-            ));
-        } else {
-            wp_safe_redirect(wp_get_referer());
-            exit;
-        }
     }
 
     /**

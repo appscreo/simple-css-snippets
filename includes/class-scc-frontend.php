@@ -3,7 +3,7 @@
 /**
  * Frontend functionality
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -188,7 +188,6 @@ class SCC_Frontend
                 'type' => get_post_meta($post->ID, '_scc_code_type', true),
                 'linking_type' => get_post_meta($post->ID, '_scc_linking_type', true),
                 'css_optimize' => get_post_meta($post->ID, '_scc_css_optimize_enabled', true),
-                'js_optimize' => get_post_meta($post->ID, '_scc_js_optimize_enabled', true),
                 'priority' => (int) get_post_meta($post->ID, '_scc_priority', true)
             );
         }

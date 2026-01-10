@@ -55,18 +55,6 @@ This isn't just a CSS editor. It's a complete CSS workflow toolkit designed to s
 *   **Cache-Busting File Versions**: Append version numbers to CSS files to ensure browsers load the latest version when snippets change.
 *   **Clean Interface**: Simple, intuitive settings organized for quick configuration.
 
-### 🚀 Upgrade to Simple Custom Code Pro
-**[Simple Custom Code Pro](https://simplecustomcode.com)** extends the free version into a complete custom code management suite. When you upgrade, all your existing CSS snippets will automatically be available in the Pro version—no migration needed.
-
-*   **Unlimited JS & HTML Snippets**: Manage JavaScript and HTML code alongside CSS in one unified dashboard.
-*   **Expanded Loading Options**: For HTML snippets, place code immediately after the opening `<body>` tag for optimal placement.
-*   **Flexible Loading Methods**: Choose **Automatic** loading or **Manual** control via WordPress actions/filters or simple **Shortcodes**.
-*   **Professional Performance Features**:
-    *   **Code Minification**: Automatically minify CSS and JS files to reduce file size by up to 60%.
-    *   **CSS Preprocessors**: Write modern, maintainable code using **SCSS or Less**; the plugin compiles it to standard CSS.
-    *   **Advanced Script Loading**: Use `async` loading for CSS and `defer` loading for JS external files.
-    *   **Smart Cache Mode**: Merge all CSS/JS snippets loaded on a page into single, minimized files to dramatically reduce HTTP requests and boost page speed.
-
 ### 🎯 Perfect For:
 *   **Web Developers** who need precise control over site styling without touching theme files
 *   **Site Owners** who want to make visual tweaks without hiring a developer
@@ -142,13 +130,3 @@ All your existing CSS snippets, settings, and configurations will automatically 
 * Professional code editor with syntax highlighting and autocomplete
 * Complete settings panel with role-based access control
 
-== Upgrade Notice ==
-
-The free version provides a complete, powerful CSS management system suitable for most websites. **[Simple Custom Code Pro](https://simplecustomcode.com)** extends this foundation with:
-- **JavaScript and HTML snippet support** - Manage all custom code types
-- **Professional performance tools** - Minification, SCSS/Less, file merging
-- **Advanced loading methods** - Shortcodes, action hooks, conditional loading
-- **Seamless upgrade path** - All your existing CSS snippets remain and work in Pro
-- **Priority support and updates** - Direct developer support and early access to new features
-
-Consider upgrading if you need to manage JavaScript modifications, HTML injections, or require maximum performance optimization for your code snippets.

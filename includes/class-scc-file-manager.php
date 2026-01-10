@@ -3,7 +3,7 @@
 /**
  * File management functionality
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -59,7 +59,7 @@ class SCC_File_Manager
      * Get file path for a post
      *
      * @param int $post_id Post ID.
-     * @param string $code_type Code type (css, js, html).
+     * @param string $code_type Code type (css).
      * @param string $suffix File suffix (e.g., 'min', 'compiled').
      * @return string
      */
@@ -88,7 +88,7 @@ class SCC_File_Manager
      * Get file URL for a post
      *
      * @param int $post_id Post ID.
-     * @param string $code_type Code type (css, js, html).
+     * @param string $code_type Code type (css).
      * @param string $suffix File suffix (e.g., 'min', 'compiled').
      * @return string
      */
@@ -124,10 +124,6 @@ class SCC_File_Manager
         switch ($code_type) {
             case 'css':
                 return '.css';
-            case 'js':
-                return '.js';
-            case 'html':
-                return '.html';
             default:
                 return '.txt';
         }
@@ -160,12 +156,6 @@ class SCC_File_Manager
             return false;
         }
 
-        // Process CSS preprocessors
-        if ($code_type === 'css') {
-            $this->process_css_preprocessor($post_id, $content);
-        }
-
-
         return true;
     }
 
@@ -186,28 +176,6 @@ class SCC_File_Manager
         return '';
     }
 
-    /**
-     * Process CSS preprocessor
-     *
-     * @param int $post_id Post ID.
-     * @param string $content CSS content.
-     */
-    private function process_css_preprocessor($post_id, $content)
-    {
-        $preprocessor = get_post_meta($post_id, '_scc_css_preprocessor', true);
-
-        if (! $preprocessor || $preprocessor === 'none') {
-            return;
-        }
-    }
-
-    /**
-     * Create minified version of file
-     *
-     * @param int $post_id Post ID.
-     * @param string $content Code content.
-     * @param string $code_type Code type.
-     */
 
     /**
      * Delete code file when post is trashed or deleted

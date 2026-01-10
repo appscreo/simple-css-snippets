@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Simple CSS Snippets
- * Plugin URI: https://simplecustomcode.com
+ * Plugin URI: https://github.com/appscreo/simple-css-snippets
  * Description: AI-powered CSS management with ChatGPT integration. Generate, manage unlimited CSS snippets with visual customizer, file-based storage, advanced loading conditions & flexible loading options.
  * Version: 1.0
  * Author: AppsCreo
@@ -15,7 +15,7 @@
  * Tested up to: 6.9
  * Requires PHP: 7.0
  *
- * @package SimpleCustomCode
+ * @package SimpleCSSSnippets
  */
 
 // Prevent direct access
@@ -130,7 +130,6 @@ if (!class_exists('Simple_Custom_Code')) {
                 require_once SCC_PLUGIN_PATH . 'includes/class-scc-settings.php';
                 require_once SCC_PLUGIN_PATH . 'includes/class-scc-frontend.php';
                 require_once SCC_PLUGIN_PATH . 'includes/class-scc-file-manager.php';
-                require_once SCC_PLUGIN_PATH . 'includes/class-scc-cache.php';
                 require_once SCC_PLUGIN_PATH . 'includes/class-scc-chatgpt-code-generator.php';
 
                 
@@ -153,7 +152,6 @@ if (!class_exists('Simple_Custom_Code')) {
             SCC_Settings::get_instance();
             SCC_Frontend::get_instance();
             SCC_File_Manager::get_instance();
-            SCC_Cache::get_instance();
         }
 
         /**
@@ -164,14 +162,9 @@ if (!class_exists('Simple_Custom_Code')) {
             // Create upload directory
             $upload_dir = wp_upload_dir();
             $scc_dir = $upload_dir['basedir'] . '/simple-custom-code/';
-            $cache_dir = $scc_dir . 'cache/';
 
             if (! file_exists($scc_dir)) {
                 wp_mkdir_p($scc_dir);
-            }
-
-            if (! file_exists($cache_dir)) {
-                wp_mkdir_p($cache_dir);
             }
 
             // Flush rewrite rules
@@ -181,9 +174,6 @@ if (!class_exists('Simple_Custom_Code')) {
             $default_options = array(
                 'editor_template' => 'default',
                 'access_role' => 'administrator',
-                'cache_mode' => false,
-                'cache_type' => 'css_js',
-                'cache_method' => 'file',
                 'code_linting' => false,
                 'code_autocomplete' => false
             );
@@ -214,10 +204,6 @@ if (!function_exists('scc_get_settings')) {
         $defaults = array(
             'editor_template' => 'default',
             'access_role' => 'manage_options',
-            'cache_mode' => false,
-            'cache_type' => 'css_js',
-            'cache_optimized' => 'no',
-            'cache_method' => 'file',
             'code_linting' => false,
             'code_disable_debug_comments' => false,
             'code_autocomplete' => false,
@@ -282,8 +268,6 @@ if (!function_exists('scc_get_code_types')) {
     {
         return array(
             'css' => esc_html__('CSS', 'simple-css-snippets'),
-            'js' => esc_html__('JavaScript', 'simple-css-snippets'),
-            'html' => esc_html__('HTML', 'simple-css-snippets')
         );
     }
 }
@@ -298,7 +282,6 @@ if (!function_exists('scc_get_loading_methods')) {
     {
         return array(
             'automatic' => esc_html__('Automatically', 'simple-css-snippets'),
-            'manual' => esc_html__('Manually', 'simple-css-snippets')
         );
     }
 }
@@ -346,7 +329,6 @@ if (!function_exists('scc_get_code_positions')) {
     {
         return array(
             'head' => esc_html__('Head', 'simple-css-snippets'),
-            'body_open' => esc_html__('After <body> tag', 'simple-css-snippets'),
             'footer' => esc_html__('End of Page', 'simple-css-snippets')
         );
     }
@@ -435,10 +417,8 @@ if (!function_exists('scc_additional_settings_links')) {
         $settings_link = '<a href="edit.php?post_type=simple-custom-code&page=scc-settings">' .
             esc_html(__('Settings', 'simple-css-snippets')) . '</a>';
 
-        $pro_link = '<a href="' . scc_get_pro_url() . '" target="_blank">' .
-            esc_html(__('Upgrade to Pro', 'simple-css-snippets')) . '</a>';
 
-        return array_merge(array($settings_link, $pro_link), $links);
+        return array_merge(array($settings_link), $links);
     }
 
     add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'scc_additional_settings_links');

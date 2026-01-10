@@ -3,7 +3,7 @@
 /**
  * Meta boxes functionality
  *
- * @package CustomCodeManager
+ * @package SimpleCSSSnippets
  */
 
 if (! defined('ABSPATH')) {
@@ -93,7 +93,7 @@ class SCC_Meta_Boxes
             wp_send_json(['code' => 9, 'generated' => __('Permission denied.', 'simple-css-snippets')]);
         }
 
-        $allowedTypes = ["css", "js", "html"];
+        $allowedTypes = ["css"];
 
         $response = array('code' => 0, 'generated' => '');
         $prompt = sanitize_text_field(wp_unslash($_POST['prompt']) ?? '');
@@ -178,27 +178,6 @@ class SCC_Meta_Boxes
 
                             CSS
                         </button>
-                        <button type="button" id="scc-js-btn" class="scc-code-type-btn scc-code-type-btn-disabled <?php echo $code_type === 'js' ? 'active' : ''; ?>" data-code-type="js" title="<?php esc_html_e('JavaScript', 'simple-css-snippets'); ?>" disabled>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="jsTitle" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <title id="jsTitle">JavaScript</title>
-                                <!-- left curly -->
-                                <path d="M10 5 C8.8 5 8 6.5 8 8.5 C8 10.5 9.2 11.5 9.2 12 C9.2 12.5 8 13.5 8 15.5 C8 17.5 8.8 19 10 19"></path>
-                                <!-- right curly -->
-                                <path d="M14 5 C15.2 5 16 6.5 16 8.5 C16 10.5 14.8 11.5 14.8 12 C14.8 12.5 16 13.5 16 15.5 C16 17.5 15.2 19 14 19"></path>
-                            </svg>
-
-                            JS
-                        </button>
-                        <button type="button" id="scc-html-btn" class="scc-code-type-btn scc-code-type-btn-disabled <?php echo $code_type === 'html' ? 'active' : ''; ?>" data-code-type="html" title="<?php esc_html_e('HTML', 'simple-css-snippets'); ?>" disabled>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="htmlTitle" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <title id="htmlTitle">HTML</title>
-                                <!-- left angle -->
-                                <polyline points="9 7 5 12 9 17"></polyline>
-                                <!-- right angle -->
-                                <polyline points="15 7 19 12 15 17"></polyline>
-                            </svg>
-                            HTML
-                        </button>
                     </div>
                 </div>
             </div>
@@ -227,7 +206,6 @@ class SCC_Meta_Boxes
             '_scc_linking_type' => 'internal',
             '_scc_minify_enabled' => false,
             '_scc_css_optimize_enabled' => 'no',
-            '_scc_js_optimize_enabled' => 'no',
             '_scc_css_preprocessor' => 'none',
             '_scc_active' => true
         );
@@ -277,26 +255,18 @@ class SCC_Meta_Boxes
                     </select>
                 </div>
             </div>
-
-            <div class="scc-pro-only">
-                <div class="scc-pro-content">
-                    <div class="row">
-                        <div><label for="scc_loading_method"><?php esc_html_e('Loading Method', 'simple-css-snippets'); ?></label></div>
-                        <div>
-                            <select id="scc_loading_method" name="scc_loading_method">
-                                <?php foreach (scc_get_loading_methods() as $key => $label) : ?>
-                                    <option value="<?php echo esc_attr($key); ?>" <?php selected($values['_scc_loading_method'], $key); ?>><?php echo esc_html($label); ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="scc-pro-message">
-                    <a href="<?php echo esc_url(scc_get_pro_url()); ?>" target="_blank"><?php esc_html_e('Available in Pro', 'simple-css-snippets'); ?> </a>
+         <div class="row" style="display: none;">
+                <div><label for="scc_loading_method"><?php esc_html_e('Loading Method', 'simple-css-snippets'); ?></label></div>
+                <div>
+                    <select id="scc_loading_method" name="scc_loading_method">
+                        <?php foreach (scc_get_loading_methods() as $key => $label) : ?>
+                            <option value="<?php echo esc_attr($key); ?>" <?php selected($values['_scc_loading_method'], $key); ?>><?php echo esc_html($label); ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
             </div>
 
-            <div class="row" id="scc_code_position_row" style="<?php echo $values['_scc_loading_method'] === 'automatic' ? '' : 'display: none;'; ?>">
+            <div class="row" id="scc_code_position_row">
                 <div><label for="scc_code_position"><?php esc_html_e('Code Position', 'simple-css-snippets'); ?></label></div>
                 <div>
                     <select id="scc_code_position" name="scc_code_position">
@@ -307,19 +277,7 @@ class SCC_Meta_Boxes
                 </div>
             </div>
 
-            <div id="scc_manual_options" class="row" style="<?php echo $values['_scc_loading_method'] === 'manual' ? '' : 'display: none;'; ?>">
-                <div><label for="scc_manual_type"><?php esc_html_e('Manual Type', 'simple-css-snippets'); ?></label></div>
-                <div>
-                    <select id="scc_manual_type" name="scc_manual_type">
-                        <?php foreach (scc_get_manual_types() as $key => $label) : ?>
-                            <option value="<?php echo esc_attr($key); ?>" <?php selected($values['_scc_manual_type'], $key); ?>><?php echo esc_html($label); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
-
-
-            <div id="scc_loading_locations_row" class="row" style="<?php echo $values['_scc_loading_method'] === 'automatic' ? '' : 'display: none;'; ?>">
+            <div id="scc_loading_locations_row" class="row">
                 <div><label><?php esc_html_e('Loading Locations', 'simple-css-snippets'); ?></label></div>
                 <div>
                     <?php foreach (scc_get_loading_locations() as $key => $label) : ?>
@@ -341,55 +299,6 @@ class SCC_Meta_Boxes
                     </select>
                 </div>
             </div>
-
-            <div class="scc-pro-only">
-                <div class="scc-pro-content">
-
-                    <div class="row">
-                        <div><label for="scc_minify_enabled"><?php esc_html_e('Minify Code', 'simple-css-snippets'); ?></label></div>
-                        <div>
-                            <label>
-                                <input type="checkbox" id="scc_minify_enabled" name="scc_minify_enabled" value="1" <?php checked($values['_scc_minify_enabled']); ?> />
-                                <?php esc_html_e('Enable code minification', 'simple-css-snippets'); ?>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div id="scc_css_optimize_enabled_row" class="row" style="<?php echo $values['_scc_code_type'] === 'css' && $values['_scc_linking_type'] == 'external' ? '' : 'display: none;'; ?>">
-                        <div><label for="scc_css_optimize_enabled"><?php esc_html_e('Optimized Loading', 'simple-css-snippets'); ?></label></div>
-                        <div>
-                            <select id="scc_css_optimize_enabled" name="scc_css_optimize_enabled">
-                                <option value="no" <?php selected($values['_scc_css_optimize_enabled'], 'no'); ?>><?php echo esc_html('No', 'simple-css-snippets'); ?></option>
-                                <option value="yes" <?php selected($values['_scc_css_optimize_enabled'], 'yes'); ?>><?php echo esc_html('Yes', 'simple-css-snippets'); ?></option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div id="scc_js_optimize_enabled_row" class="row" style="<?php echo $values['_scc_code_type'] === 'js' && $values['_scc_linking_type'] == 'external' ? '' : 'display: none;'; ?>">
-                        <div><label for="scc_js_optimize_enabled"><?php esc_html_e('Optimized Loading', 'simple-css-snippets'); ?></label></div>
-                        <div>
-                            <select id="scc_js_optimize_enabled" name="scc_js_optimize_enabled">
-                                <option value="no" <?php selected($values['_scc_js_optimize_enabled'], 'no'); ?>><?php echo esc_html('No', 'simple-css-snippets'); ?></option>
-                                <option value="yes" <?php selected($values['_scc_js_optimize_enabled'], 'yes'); ?>><?php echo esc_html('Yes', 'simple-css-snippets'); ?></option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="row" id="scc_css_preprocessor_row" style="<?php echo $values['_scc_code_type'] === 'css' ? '' : 'display: none;'; ?>">
-                        <div><label for="scc_css_preprocessor"><?php esc_html_e('CSS Preprocessor', 'simple-css-snippets'); ?></label></div>
-                        <div>
-                            <select id="scc_css_preprocessor" name="scc_css_preprocessor">
-                                <?php foreach (scc_get_css_preprocessors() as $key => $label) : ?>
-                                    <option value="<?php echo esc_attr($key); ?>" <?php selected($values['_scc_css_preprocessor'], $key); ?>><?php echo esc_html($label); ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="scc-pro-message">
-                    <a href="<?php echo esc_url(scc_get_pro_url()); ?>" target="_blank"><?php esc_html_e('Available in Pro', 'simple-css-snippets'); ?> </a>
-                </div>
-            </div>
         </div>
     <?php
     }
@@ -405,27 +314,8 @@ class SCC_Meta_Boxes
         $loading_method = get_post_meta($post->ID, '_scc_loading_method', true);
         $loading_method = $loading_method ? $loading_method : 'automatic';
 
-        $loading_manual_type = get_post_meta($post->ID, '_scc_manual_type', true);
-        $loading_action_filter_name = get_post_meta($post->ID, '_scc_action_filter_name', true);
     ?>
 
-        <div class="scc-pro-only1">
-            <div class="scc-pro-content1">
-
-                <div id="scc_manual_shortcode" class="scc-add-condition-section" style="<?php echo ($loading_method === 'manual' && in_array($loading_manual_type, array('shortcode'))) ? '' : 'display: none;'; ?>">
-                    <div><label><?php esc_html_e('Shortcode', 'simple-css-snippets'); ?></label></div>
-                    <div class="scc-manual-shortcode-block">
-                        <code id="scc-shortcode-value">[simple_custom_code id="<?php echo esc_attr($post->ID); ?>"]</code>
-                        <button type="button" id="scc-copy-shortcode" class="button button-small">Copy</button>
-                    </div>
-                </div>
-
-                <div id="scc_action_filter_name_row" class="scc-add-condition-section" style="<?php echo ($loading_method === 'manual' && in_array($loading_manual_type, array('action', 'filter'))) ? '' : 'display: none;'; ?>">
-                    <div><label for="scc_action_filter_name"><?php esc_html_e('Hook Name', 'simple-css-snippets'); ?></label></div>
-                    <div style="flex: 1;">
-                        <input type="text" id="scc_action_filter_name" name="scc_action_filter_name" value="<?php echo esc_attr($loading_action_filter_name); ?>" style="width: 100%;" />
-                    </div>
-                </div>
 
                 <div id="scc_loading_conditions_wrapper" style="<?php echo $loading_method === 'manual' ? 'display: none;' : ''; ?>">
                     <p><?php esc_html_e('Set conditions to control where this code will be loaded on your website.', 'simple-css-snippets'); ?></p>
@@ -464,9 +354,7 @@ class SCC_Meta_Boxes
                     </p>
                 </div>
 
-            </div>
 
-        </div>
     <?php
     }
 
@@ -495,12 +383,6 @@ class SCC_Meta_Boxes
         switch ($code_type) {
             case 'css':
                 $file_extension = '.css';
-                break;
-            case 'js':
-                $file_extension = '.js';
-                break;
-            case 'html':
-                $file_extension = '.html';
                 break;
         }
     ?>
@@ -611,10 +493,6 @@ class SCC_Meta_Boxes
             $file_manager = SCC_File_Manager::get_instance();
             $file_manager->save_code_content($post_id, wp_unslash($_POST['scc_code_content']));
         }
-
-        // Clear cache after saving
-        $cache = SCC_Cache::get_instance();
-        $cache->clear_all_cache();
     }
 
     /**
@@ -691,9 +569,7 @@ class SCC_Meta_Boxes
             // Add the language modes
             $codemirror_base_modes = $codemirror_base . '/mode/';
             wp_enqueue_script('scc-xml', $codemirror_base_modes . 'xml/xml.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-js', $codemirror_base_modes . 'javascript/javascript.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-css', $codemirror_base_modes . 'css/css.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-htmlmixed', $codemirror_base_modes . 'htmlmixed/htmlmixed.js', array('scc-codemirror'), SCC_VERSION, false);
 
             $codemirror_base_addon = $codemirror_base . '/addon/';
             wp_enqueue_script('scc-closebrackets', $codemirror_base_addon . 'edit/closebrackets.js', array('scc-codemirror'), SCC_VERSION, false);
@@ -712,28 +588,18 @@ class SCC_Meta_Boxes
             // Beatify
             wp_enqueue_script('scc-beautify', SCC_PLUGIN_URL . 'assets/beautify/beautify.min.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-beautify-css', SCC_PLUGIN_URL . 'assets/beautify/beautify-css.min.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-beautify-html', SCC_PLUGIN_URL . 'assets/beautify/beautify-html.min.js', array('scc-codemirror'), SCC_VERSION, false);
 
 
             // Hint Addons
             wp_enqueue_script('scc-hint', $codemirror_base_addon . 'hint/show-hint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-hint-js', $codemirror_base_addon . 'hint/javascript-hint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-hint-xml', $codemirror_base_addon . 'hint/xml-hint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-hint-html', $codemirror_base_addon . 'hint/html-hint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-hint-css', $codemirror_base_addon . 'hint/css-hint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-hint-anyword', $codemirror_base_addon . 'hint/anyword-hint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_style('scc-hint', $codemirror_base_addon . 'hint/show-hint.css', array(), SCC_VERSION);
 
             // Lint Addons
-            wp_enqueue_script('scc-lint-js', $codemirror_base_addon . 'lint/javascript-lint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-lint-json', $codemirror_base_addon . 'lint/json-lint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-lint-css', $codemirror_base_addon . 'lint/css-lint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-lint-html', $codemirror_base_addon . 'lint/html-lint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-lint-vendors-js', $codemirror_base . 'vendors/jshint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-int-vendors-css', $codemirror_base . 'vendors/csslint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-int-vendors-style', $codemirror_base . 'vendors/stylelint-bundle.min.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-int-vendors-html', $codemirror_base . 'vendors/htmlhint.js', array('scc-codemirror'), SCC_VERSION, false);
-            wp_enqueue_script('scc-int-vendors-scss', $codemirror_base . 'vendors/scsslint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_script('scc-lint', $codemirror_base_addon . 'lint/lint.js', array('scc-codemirror'), SCC_VERSION, false);
             wp_enqueue_style('scc-lint', $codemirror_base_addon . 'lint/lint.css', array(), SCC_VERSION);
 
